@@ -1,0 +1,186 @@
+﻿@page "/login"
+@using MySql.Data.MySqlClient
+@inject NavigationManager NavManager
+
+<style>
+    .login-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        direction: rtl;
+    }
+
+    /* עיצוב הכרטיס הלבן */
+    .login-card {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 400px;
+        padding: 2.5rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e1e4e8;
+    }
+
+    /* כותרת */
+    .login-header h3 {
+        margin: 0;
+        color: #2d3436;
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .login-header p {
+        color: #636e72;
+        text-align: center;
+        margin-top: 5px;
+        margin-bottom: 25px;
+    }
+
+    /* קבוצות קלט */
+    .input-group {
+        margin-bottom: 20px;
+        text-align: right;
+    }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3436;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #edf2f7;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box; /* מבטיח שהפדינג לא ינפח את הרוחב */
+        }
+
+            .input-group input:focus {
+                outline: none;
+                border-color: #0984e3;
+                box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.1);
+            }
+
+    /* עיצוב הכפתור */
+    .login-button {
+        width: 100%;
+        padding: 14px;
+        background-color: #0984e3;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        margin-top: 10px;
+    }
+
+        .login-button:hover {
+            background-color: #074b83;
+        }
+
+        .login-button:active {
+            transform: scale(0.98);
+        }
+
+    /* הודעת שגיאה */
+    .error-message {
+        background-color: #ffeaa7;
+        color: #d63031;
+        padding: 10px;
+        border-radius: 6px;
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+        border: 1px solid #fab1a0;
+    }
+</style>
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <h3> login</h3>
+            <p>enter information to continue</p>
+        </div>
+
+        <div class="form-body">
+            <div class="input-group">
+                <label>User Name</label>
+                <input type="text" @bind="inputUser" placeholder="enter username" />
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" @bind="inputPass" placeholder="enter password" />
+            </div>
+
+            <button class="login-button" @onclick="CheckLogin">Login</button>
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="error-message">
+                    <i class="oi oi-warning"></i> @errorMessage
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private string inputUser;
+    private string inputPass;
+    private string errorMessage;
+    private MySqlDataReader r;
+
+    private void CheckLogin()
+    {
+        // הגדרת חיבור
+        MySqlConnection con = new MySqlConnection();
+        con.ConnectionString = "server=localhost;user id=root;password=josh17rog;database=class10project;";
+        con.Open();
+
+        // שאילתה לקבלת כל המשתמשים
+        MySqlCommand cmd = new MySqlCommand();
+        cmd.Connection = con;
+        cmd.CommandText = "SELECT * FROM customers;";
+
+        r = cmd.ExecuteReader();
+
+        bool isAuthenticated = false;
+
+        // מעבר על כל המשתמשים בלולאת while
+        while (r.Read())
+        {
+            string dbName = r["Username"].ToString();
+            string dbPass = r["UserPassword"].ToString();
+
+            // בדיקה האם הקלט תואם לאחד המשתמשים בטבלה
+            if (dbName == inputUser && dbPass == inputPass)
+            {
+                isAuthenticated = true;
+                break; // מצאנו משתמש, אפשר לצאת מהלולאה
+            }
+        }
+
+        r.Close();
+        con.Close();
+
+        if (isAuthenticated)
+        {
+            // העברה לדף אחר ל לא שימוש ב-Session או הגנה
+            NavManager.NavigateTo("/8");
+        }
+        else
+        {
+            errorMessage = "Username or Password incorrect.";
+        }
+
+    }
+}

@@ -1,0 +1,96 @@
+﻿@page "/8"
+@using MySql.Data.MySqlClient;
+<style>
+    /* עיצוב כללי לטבלה */
+    table {
+        width: 100%;
+        border-collapse: collapse; /* מבטל את הרווחים הכפולים בין המסגרות */
+        margin: 25px 0;
+        font-size: 18px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: left;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15); /* צל עדין */
+    }
+
+    /* עיצוב הכותרת */
+    thead tr {
+        background-color: #009879; /* צבע ירוק כהה */
+        color: #ffffff;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    /* עיצוב התאים (ריפוד ומסגרת עדינה) */
+    th, td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #dddddd;
+    }
+
+    /* צביעת שורות לסירוגין (Zebra Stripes) */
+    tbody tr:nth-of-type(even) {
+        background-color: #f3f3f3;
+    }
+
+    /* הדגשת השורה האחרונה */
+    tbody tr:last-of-type {
+        border-bottom: 2px solid #009879;
+    }
+
+    /* אפקט ריחוף עם העכבר */
+    tbody tr:hover {
+        background-color: #f1f1f1;
+        cursor: default;
+    }
+
+    /* עיצוב מיוחד לעמודת ה-ID */
+    td:first-child {
+        font-weight: bold;
+        color: #333;
+        text-align: center;
+    }
+</style>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @while (r.Read())
+        {
+            string name = r["GameName"].ToString();
+            int price = int.Parse(r["GamePrice"].ToString());
+            int id = int.Parse(r["GameID"].ToString());
+            Console.WriteLine(name + " " + price);
+
+            <tr>
+                <td>@id</td>
+                <td>@name</td>
+                <td>@price</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@code {
+    MySqlDataReader r;
+    protected override void OnInitialized()
+    {
+        MySqlConnection con = new MySqlConnection();
+        con.ConnectionString = "server=localhost;user id=root;password=josh17rog;database=class10project;";
+        con.Open();
+
+        MySqlCommand cmd = new MySqlCommand();
+        cmd.Connection = con;
+        string sql = " SELECT * FROM  class10project.games;";
+        cmd.CommandText = sql;
+
+        r = cmd.ExecuteReader();
+        }
+    }
+}

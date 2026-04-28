@@ -1,0 +1,80 @@
+﻿@page "/2"
+@using MySql.Data.MySqlClient;
+
+<PageTitle>Home</PageTitle>
+
+<style>
+    .container {
+        width: 300px;
+        margin: 100px auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+        input[type="button"] {
+            background-color: #e53935;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            input[type="button"]:hover {
+                background-color: #c62828;
+            }
+
+    h1 {
+        font-size: 18px;
+        margin-top: 15px;
+        color: #333;
+    }
+</style>
+
+<div class="container">
+    <input type="number" @bind-value="userid" placeholder="Enter user id" />
+    <input type="button" value="delete" @onclick="delete" />
+
+    <h1>@work</h1>
+</div>
+@code{
+    string name = " ";
+    string password = " ";
+    string work = " ";
+    string email = " ";
+    string nickname = " ";
+    int userid = 0;
+    public void delete()
+    {
+        MySqlConnection con = new MySqlConnection();
+        con.ConnectionString = "server=localhost;user id=root;password=josh17rog;database=class10project;";
+        con.Open();
+
+        string sql2 = $"DELETE FROM `class10project`.`customers` WHERE (`userID` = '{userid}');";
+        MySqlCommand cmd2 = new MySqlCommand();
+        cmd2.Connection = con;
+        cmd2.CommandText = sql2;
+        int num = cmd2.ExecuteNonQuery();
+        if (num >0)
+        {
+            work = "deleted";
+        }
+        else
+        {
+            work = "didnt work";
+        }
+    }
+
+}

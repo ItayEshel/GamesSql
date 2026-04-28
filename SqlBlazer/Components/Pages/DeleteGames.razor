@@ -1,0 +1,80 @@
+﻿@page "/6"
+@using MySql.Data.MySqlClient;
+
+<PageTitle>Home</PageTitle>
+
+<style>
+    .container {
+        width: 300px;
+        margin: 100px auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+        input[type="button"] {
+            background-color: #e53935;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            input[type="button"]:hover {
+                background-color: #c62828;
+            }
+
+    h1 {
+        font-size: 18px;
+        margin-top: 15px;
+        color: #333;
+    }
+</style>
+
+<div class="container">
+    <input type="number" @bind-value="gameId" placeholder="Enter Game ID" />
+    <input type="button" value="delete" @onclick="delete" />
+
+    <h1>@work</h1>
+</div>
+@code {
+    int gameId = 0;
+    string name = " ";
+    string creator = " ";
+    string work = " ";
+    double price = 0;
+    string nickname = " ";
+    public void delete()
+    {
+        MySqlConnection con = new MySqlConnection();
+        con.ConnectionString = "server=localhost;user id=root;password=josh17rog;database=class10project;";
+        con.Open();
+
+        string sql5 = $"DELETE FROM `class10project`.`customers` WHERE (`GameID` = '{gameId}');";
+        MySqlCommand cmd5 = new MySqlCommand();
+        cmd5.Connection = con;
+        cmd5.CommandText = sql5;
+        int num = cmd5.ExecuteNonQuery();
+        if (num > 0)
+        {
+            work = "deleted";
+        }
+        else
+        {
+            work = "didnt work";
+        }
+    }
+
+}

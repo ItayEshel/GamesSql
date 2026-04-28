@@ -1,0 +1,142 @@
+﻿@page "/"
+
+<PageTitle>User Management</PageTitle>
+
+<style>
+    /* Clean, modern dark theme */
+    .page-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        background-color: #0f172a;
+        padding: 40px 20px;
+    }
+
+    /* Adjusted width to allow for a more comfortable 2-column layout */
+    .action-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        background-color: #1e293b;
+        padding: 32px;
+        border-radius: 28px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 500px; /* Increased width for better readability */
+    }
+
+        /* Base style for all tiles */
+        .action-grid a {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: #f8fafc;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 20px;
+            transition: all 0.25s ease;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+            /* Icon styling */
+            .action-grid a span {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+
+            /* Hover effects */
+            .action-grid a:hover {
+                transform: translateY(-5px);
+                filter: brightness(1.1);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            }
+
+            /* LOGIN - Bigger and on Top */
+            .action-grid a[href="/login"] {
+                grid-column: span 2;
+                order: -1; /* Forces to the top */
+                background: linear-gradient(135deg, #6366f1, #4f46e5);
+                padding: 30px;
+                font-size: 20px;
+                margin-bottom: 10px;
+                flex-direction: row; /* Horizontal layout for the header button */
+                gap: 15px;
+            }
+
+                .action-grid a[href="/login"] span {
+                    font-size: 32px;
+                    margin-bottom: 0;
+                }
+
+    /* Functional Color Coding */
+    .btn-add {
+        background: #10b981;
+    }
+
+    .btn-edit {
+        background: #3b82f6;
+    }
+
+    /* All other buttons - cleaned up for a uniform "Dashboard" look */
+    .btn-delete {
+        background: #334155; /* Slate color for secondary actions */
+    }
+
+    /* Special highlight for the Delete actions to warn user */
+    .action-grid a[href="/2"], .action-grid a[href="/6"] {
+        background: #ef4444;
+    }
+
+    /* Utility: Making the 'Show all' buttons look slightly different */
+    .action-grid a[href="/4"], .action-grid a[href="/8"] {
+        background: #64748b;
+    }
+</style>
+✏️
+<div class="page-container">
+    <div class="action-grid">
+        <a href="/1" class="btn-add">
+            <span>➕</span>
+            Add User
+        </a>
+        <a href="/2" class="btn-edit">
+            <span>🗑️</span>
+            Delete a user
+        </a>
+        <a href="/3" class="btn-delete">
+            <span>✏️</span>
+            Update a user
+        </a>
+        <a href="/4" class="btn-delete">
+            <span>*</span>
+            show all Users
+        </a>
+        <a href="/5" class="btn-delete">
+            <span>*</span>
+            Add game
+        </a>
+        <a href="/6" class="btn-delete">
+            <span>*</span>
+            Delete a game
+        </a>
+        <a href="/7" class="btn-delete">
+            <span>*</span>
+            Update a game
+        </a>
+        <a href="/8" class="btn-delete">
+            <span>*</span>
+            show all Games
+        </a>
+        <a href="/login" class="btn-delete">
+            <span>*</span>
+            Login
+        </a>
+
+    </div>
+</div>

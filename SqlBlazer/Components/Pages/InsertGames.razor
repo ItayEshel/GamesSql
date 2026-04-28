@@ -1,0 +1,89 @@
+﻿@page "/5"
+@using MySql.Data.MySqlClient;
+
+<PageTitle>Home</PageTitle>
+
+<style>
+    .container {
+        width: 320px;
+        margin: 80px auto;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+        input:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 5px rgba(33,150,243,0.5);
+        }
+
+        input[type="button"] {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+            input[type="button"]:hover {
+                background-color: #1976D2;
+            }
+
+    h1 {
+        font-size: 18px;
+        margin-top: 15px;
+        color: #333;
+    }
+</style>
+
+<div class="container">
+    <input type="text" @bind-value="name" placeholder="Enter Game Name" />
+    <input type="password" @bind-value="creator" placeholder="Enter Game Creator" />
+    <input type="email" @bind-value="price" placeholder="Enter price" />
+    <input type="button" value="register" @onclick="insert" />
+
+    <h1>@work</h1>
+</div>
+<h1>@work</h1>
+@code {
+    string name = " ";
+    string creator = " ";
+    string work = " ";
+    double price = 0;
+    string nickname = " ";
+    public void insert()
+    {
+        MySqlConnection con = new MySqlConnection();
+        con.ConnectionString = "server=localhost;user id=root;password=josh17rog;database=class10project;";
+        con.Open();
+        string sql5 = $"INSERT INTO `class10project`.`games` (`GameName`, `GameCreator`, `GamePrice`) VALUES('{name}', '{creator}', '{price}');";
+        MySqlCommand cmd5 = new MySqlCommand();
+        cmd5.Connection = con;
+        cmd5.CommandText = sql5;
+        int num = cmd5.ExecuteNonQuery();
+        if (num > 0)
+        {
+            work = "registered";
+        }
+        else
+        {
+            work = "didnt work";
+        }
+    }
+
+}
